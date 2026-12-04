@@ -11,6 +11,8 @@ As you asked, the site **names no one**: neither you nor any employer or brand. 
 
 Update 4 Dec 2026: the homepage and About page now show a founder portrait of Pape Sene (photo in `public/team/`), replacing the earlier "15+ years" panel. Former employers are still not named.
 
+Update 4 Dec 2026: Thomas Contracting and FBA Consulting Group were removed from the portfolio. Mai Deluxe, Kër Téranga, Astou Touré and Juntu Market (store preview) were added; Lintel & Meridian stays.
+
 | # | Still worth a final look | Action |
 |---|---|---|
 | 1.1 | The industry descriptions above | Make sure they are vague enough for you, or simplify them to "automotive manufacturer" and "automotive group" |

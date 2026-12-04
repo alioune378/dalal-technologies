@@ -138,10 +138,10 @@ await check('AI workflow: classify → process → human review → outcome', as
 await check('Work: status and sector filters, shareable URL', async () => {
   await page.goto(BASE + '/en/work/');
   const all = await page.locator('.project-card').count();
-  assert(all === 3, 'expected 3 published projects, got ' + all);
-  // Status filter only appears when more than one status has projects.
+  assert(all === 8, 'expected 8 visible projects, got ' + all);
+  // Published and demonstration projects exist, so the status filter is shown.
   const radios = await page.getByRole('radio').count();
-  assert(radios === 0, 'empty status filters shown: ' + radios);
+  assert(radios > 0, 'status filters missing');
   await page.locator('.select-light select').selectOption('real-estate');
   await page.waitForFunction(() => location.search.includes('sector=real-estate'), null, { timeout: 3000 }).catch(() => {});
   assert(page.url().includes('sector=real-estate'), 'url not updated');

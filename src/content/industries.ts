@@ -151,7 +151,7 @@ export const industries: Industry[] = [
     experience: [
       l('Sales and service analytics, and retail business performance in automotive retail networks', 'Analyse des ventes et du service, et performance commerciale dans les réseaux de distribution automobile'),
     ],
-    projects: ['sant-yalla-boutique'],
+    projects: ['mai-deluxe', 'juntu-market', 'sant-yalla-boutique'],
     proposed: [
       l('Product catalogues maintained by store staff', 'Catalogues de produits mis à jour par l’équipe en boutique'),
       l('Simple sales and stock dashboards', 'Tableaux de bord simples des ventes et des stocks'),
