@@ -138,7 +138,7 @@ await check('AI workflow: classify → process → human review → outcome', as
 await check('Work: status and sector filters, shareable URL', async () => {
   await page.goto(BASE + '/en/work/');
   const all = await page.locator('.project-card').count();
-  assert(all === 8, 'expected 8 visible projects, got ' + all);
+  assert(all === 9, 'expected 9 visible projects, got ' + all);
   // Published and demonstration projects exist, so the status filter is shown.
   const radios = await page.getByRole('radio').count();
   assert(radios > 0, 'status filters missing');

@@ -382,7 +382,7 @@ export const services: Service[] = [
       'Twenty years in video broadcasting and hosting live events across the United States, together with published multilingual websites for Lintel & Meridian Advisory and Teranga City, both affiliated initiatives.',
       'Vingt ans de production vidéo, de diffusion et d’animation d’événements aux États-Unis, ainsi que les sites multilingues en ligne de Lintel & Meridian Advisory et de Teranga City, deux initiatives affiliées.',
     ),
-    related: ['mai-deluxe', 'ker-teranga', 'astou-toure'],
+    related: ['mai-deluxe', 'dior-braid-studio', 'ker-teranga', 'astou-toure'],
   },
 ];
 
