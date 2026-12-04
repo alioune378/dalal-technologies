@@ -1876,6 +1876,69 @@ main:focus {
     position: static;
   }
 }
+.founder-portrait {
+  margin: 0;
+  max-width: 460px;
+  width: 100%;
+  background: var(--navy-900);
+  color: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 24px 48px -28px rgba(5, 26, 49, 0.55);
+}
+.founder-portrait picture,
+.founder-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.founder-portrait figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 22px clamp(20px, 3vw, 28px) 26px;
+  border-top: 3px solid var(--gold-500);
+}
+.fp-name {
+  font-family: var(--display);
+  font-weight: 650;
+  font-size: var(--step-2);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.fp-role {
+  color: var(--gold-300);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.fp-stat {
+  margin-top: 12px;
+  color: #c4cfdd;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.fp-stat strong {
+  color: var(--white);
+  font-family: var(--display);
+  font-weight: 650;
+}
+.founder-layout .founder-portrait.sticky {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+@media (max-width: 899px) {
+  .founder-portrait {
+    margin-inline: auto;
+  }
+  .founder-layout .founder-portrait.sticky {
+    position: static;
+  }
+}
 .path {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

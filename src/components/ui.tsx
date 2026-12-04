@@ -133,3 +133,35 @@ export function SectionHead({ title, lead, id, light }: { title: string; lead?: 
 }
 
 export { categoryLabel };
+
+/** Founder portrait with name, role and experience caption. */
+export function FounderPortrait({ locale, className }: { locale: Locale; className?: string }) {
+  const fr = locale === 'fr';
+  return (
+    <figure className={`founder-portrait${className ? ' ' + className : ''}`}>
+      <picture>
+        <source type="image/webp" srcSet="/team/pape-sene-600.webp 600w, /team/pape-sene-900.webp 900w" sizes="(max-width: 899px) 92vw, 460px" />
+        <img
+          src="/team/pape-sene-900.jpg"
+          srcSet="/team/pape-sene-600.jpg 600w, /team/pape-sene-900.jpg 900w"
+          sizes="(max-width: 899px) 92vw, 460px"
+          width={900}
+          height={900}
+          loading="lazy"
+          decoding="async"
+          alt={fr ? 'Pape Sene, fondateur de Dalal Technologies' : 'Pape Sene, founder of Dalal Technologies'}
+        />
+      </picture>
+      <figcaption>
+        <span className="fp-name">Pape Sene</span>
+        <span className="fp-role">{fr ? 'Fondateur, Dalal Technologies' : 'Founder, Dalal Technologies'}</span>
+        <span className="fp-stat">
+          <strong>15+</strong>
+          {fr
+            ? ' ans d’expérience en opérations et en intelligence d’affaires dans l’automobile et les services financiers'
+            : ' years of operations and business intelligence experience in automotive and financial services'}
+        </span>
+      </figcaption>
+    </figure>
+  );
+}

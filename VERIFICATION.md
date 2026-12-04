@@ -9,7 +9,7 @@ As you asked, the site **names no one**: neither you nor any employer or brand. 
 - "a global premium automaker's North American operations and its captive finance arm"
 - "a multinational automotive group" (parts and service area management)
 
-There is no photo and no founder section. The About page and the homepage show a "15+ years" panel instead. You can add a team section later.
+Update 4 Dec 2026: the homepage and About page now show a founder portrait of Pape Sene (photo in `public/team/`), replacing the earlier "15+ years" panel. Former employers are still not named.
 
 | # | Still worth a final look | Action |
 |---|---|---|

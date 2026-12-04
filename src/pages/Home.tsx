@@ -6,7 +6,7 @@ import { ui } from '../i18n/ui';
 import { href, Island, tr, type PageCtx } from '../lib/core';
 import { HeroSignal } from '../components/HeroSignal';
 import { IndustryIcon } from '../components/Icons';
-import { CtaBand, ProjectCard, SectionHead, ServiceCard } from '../components/ui';
+import { CtaBand, FounderPortrait, ProjectCard, SectionHead, ServiceCard } from '../components/ui';
 import Dashboard from '../islands/Dashboard';
 import Workflow from '../islands/Workflow';
 
@@ -124,11 +124,7 @@ export function Home({ ctx }: { ctx: PageCtx }) {
 
       <section className="section founder-band" aria-labelledby="founder">
         <div className="wrap founder-grid">
-          <div className="founder-type">
-                        <span className="ft-rule" />
-            <span className="ft-name">15+</span>
-            <span className="ft-role">{tr({ en: 'years of operations and business intelligence experience in automotive and financial services', fr: 'ans d’expérience en opérations et en intelligence d’affaires dans l’automobile et les services financiers' }, locale)}</span>
-          </div>
+          <FounderPortrait locale={locale} />
           <div>
             <h2 id="founder">{tr(home.founderTitle, locale)}</h2>
             <p className="lead">{tr(home.founderBody, locale)}</p>

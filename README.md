@@ -13,7 +13,7 @@ To put the site online, see [`DEPLOYMENT.md`](DEPLOYMENT.md).
 | Services | Overview + 6 detail pages (BI & Analytics, Technology Consulting, Enterprise Software, AI & Automation, Digital Government, Digital Experience) |
 | Industries | Overview + 6 sector pages that keep experience, published work, demonstrations and proposed applications separate |
 | Work & Innovation | Filterable portfolio (status + sector, shareable URL) + 8 case studies |
-| About | Company story and the experience behind it (no names or photos) |
+| About | Company story, founder portrait (Pape Sene) and the experience behind it |
 | Insights | 3 short articles |
 | Contact | Validated form (Netlify Forms), data notice, email/phone links, thank-you page |
 | Legal | Privacy notice, terms of use, 404 page |

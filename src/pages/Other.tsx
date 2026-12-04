@@ -7,7 +7,7 @@ import { serviceBySlug } from '../content/services';
 import { ui } from '../i18n/ui';
 import { formatDate, href, Island, tr, type PageCtx } from '../lib/core';
 import { IconMail, IconPhone, IconPin } from '../components/Icons';
-import { CtaBand, ExternalLink, PageHead, ProjectCard, ProjectPreview, StatusBadge } from '../components/ui';
+import { CtaBand, ExternalLink, FounderPortrait, PageHead, ProjectCard, ProjectPreview, StatusBadge } from '../components/ui';
 import WorkFilter from '../islands/WorkFilter';
 import ContactForm from '../islands/ContactForm';
 
@@ -190,11 +190,7 @@ export function About({ ctx }: { ctx: PageCtx }) {
 
       <section className="section founder-page" aria-labelledby="experience-title">
         <div className="wrap founder-layout">
-          <div className="founder-type large">
-            <span className="ft-rule" />
-            <span className="ft-name">15+</span>
-            <span className="ft-role">{tr({ en: 'years of operations and business intelligence experience in automotive and financial services', fr: 'ans d’expérience en opérations et en intelligence d’affaires dans l’automobile et les services financiers' }, locale)}</span>
-          </div>
+          <FounderPortrait locale={locale} className="sticky" />
           <div className="founder-text">
             <p className="kicker">{tr(A.experienceKicker, locale)}</p>
             <h2 id="experience-title">{tr(A.experienceTitle, locale)}</h2>
