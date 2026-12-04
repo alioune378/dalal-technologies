@@ -13,6 +13,8 @@ Update 4 Dec 2026: the homepage and About page now show a founder portrait of Pa
 
 Update 4 Dec 2026: Thomas Contracting and FBA Consulting Group were removed from the portfolio. Mai Deluxe, Kër Téranga, Astou Touré and Juntu Market (store preview) were added; Lintel & Meridian stays.
 
+Update 4 Dec 2026: the homepage shows four Google reviews (src/content/reviews.ts), quoted word for word; long reviews show only their opening sentences. The "Read all reviews" link opens a Google Maps search for Dalal Technologies; replace googleProfileUrl with your profile's share link for a direct link.
+
 | # | Still worth a final look | Action |
 |---|---|---|
 | 1.1 | The industry descriptions above | Make sure they are vague enough for you, or simplify them to "automotive manufacturer" and "automotive group" |

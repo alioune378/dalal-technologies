@@ -5,6 +5,7 @@ import { href, tr } from '../lib/core';
 import { categoryLabel, ownershipLabel, type Project } from '../content/projects';
 import type { Service } from '../content/services';
 import { IconExternal, ServiceIcon } from './Icons';
+import { googleProfileUrl, reviews, reviewsCopy, reviewSummary } from '../content/reviews';
 
 export function Breadcrumbs({ locale, items }: { locale: Locale; items: { label: string; path?: string }[] }) {
   return (
@@ -163,5 +164,93 @@ export function FounderPortrait({ locale, className }: { locale: Locale; classNa
         </span>
       </figcaption>
     </figure>
+  );
+}
+
+function Stars({ label, className }: { label: string; className?: string }) {
+  return (
+    <span className={`stars${className ? ' ' + className : ''}`} role="img" aria-label={label}>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <svg key={i} viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z" fill="currentColor" />
+        </svg>
+      ))}
+    </span>
+  );
+}
+
+/** Google reviews band: rating summary + quote cards. */
+export function ReviewsBand({ locale }: { locale: Locale }) {
+  const C = reviewsCopy;
+  const fmt = (ym: string) =>
+    new Date(ym + '-15T12:00:00Z').toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const initials = (n: string) =>
+    n
+      .split(/\s+/)
+      .map((w) => w[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase();
+  return (
+    <section className="section reviews-band" aria-labelledby="reviews">
+      <div className="wrap reviews-layout">
+        <div className="reviews-summary">
+          <h2 id="reviews">{tr(C.title, locale)}</h2>
+          <p className="reviews-lead">{tr(C.lead, locale)}</p>
+          <div className="rating-block">
+            <span className="rating-num">{reviewSummary.rating}</span>
+            <span className="rating-meta">
+              <Stars label={tr(C.stars, locale)} />
+              <span>
+                {reviewSummary.count} {tr(C.onGoogle, locale)}
+              </span>
+            </span>
+          </div>
+          <a className="btn btn-outline" href={googleProfileUrl} target="_blank" rel="noopener noreferrer">
+            {tr(C.readAll, locale)}
+            <IconExternal />
+          </a>
+          {tr(C.original, locale) && <p className="reviews-note">{tr(C.original, locale)}</p>}
+        </div>
+        <ul className="review-cards">
+          {reviews.map((r, i) => (
+            <li key={r.name} className={`review-card${i === 0 ? ' review-feature' : ''}`}>
+              <span className="review-mark" aria-hidden="true">
+                “
+              </span>
+              <Stars label={tr(C.stars, locale)} className="small" />
+              <blockquote lang="en">
+                <p>
+                  {r.quote}
+                  {r.truncated ? ' …' : ''}
+                </p>
+              </blockquote>
+              <div className="review-by">
+                <span className="review-avatar" aria-hidden="true">
+                  {initials(r.name)}
+                </span>
+                <span className="review-who">
+                  <span className="review-name">{r.name}</span>
+                  <span className="review-meta">
+                    {r.badge ? tr(r.badge, locale) + ' · ' : ''}
+                    {r.context ? (
+                      r.project ? (
+                        <a href={href(locale, 'work/' + r.project)}>{tr(r.context, locale)}</a>
+                      ) : (
+                        tr(r.context, locale)
+                      )
+                    ) : (
+                      'Google'
+                    )}
+                    {' · '}
+                    {fmt(r.date)}
+                  </span>
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

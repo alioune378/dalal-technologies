@@ -6,7 +6,7 @@ import { ui } from '../i18n/ui';
 import { href, Island, tr, type PageCtx } from '../lib/core';
 import { HeroSignal } from '../components/HeroSignal';
 import { IndustryIcon } from '../components/Icons';
-import { CtaBand, FounderPortrait, ProjectCard, SectionHead, ServiceCard } from '../components/ui';
+import { CtaBand, FounderPortrait, ReviewsBand, ProjectCard, SectionHead, ServiceCard } from '../components/ui';
 import Dashboard from '../islands/Dashboard';
 import Workflow from '../islands/Workflow';
 
@@ -86,6 +86,8 @@ export function Home({ ctx }: { ctx: PageCtx }) {
           </p>
         </div>
       </section>
+
+      <ReviewsBand locale={locale} />
 
       <section className="section navy showcase" aria-labelledby="bi">
         <div className="wrap">
