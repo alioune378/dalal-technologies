@@ -71,7 +71,7 @@ export function ProjectPreview({ project, size = 'md' }: { project: Project; siz
 export function ProjectCard({ project, locale, variant = 'standard' }: { project: Project; locale: Locale; variant?: 'standard' | 'feature' }) {
   return (
     <article className={`project-card project-${variant}`}>
-      <a href={href(locale, `work/${project.slug}`)} className="project-link">
+      <a href={href(locale, project.caseStudy ?? `work/${project.slug}`)} className="project-link">
         <ProjectPreview project={project} size={variant === 'feature' ? 'lg' : 'md'} />
         <div className="project-body">
           <div className="project-meta">

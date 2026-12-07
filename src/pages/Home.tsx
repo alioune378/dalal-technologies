@@ -9,6 +9,8 @@ import { IndustryIcon } from '../components/Icons';
 import { CtaBand, FounderPortrait, ReviewsBand, ProjectCard, SectionHead, ServiceCard } from '../components/ui';
 import Dashboard from '../islands/Dashboard';
 import Workflow from '../islands/Workflow';
+import { DiamalayeComposition } from '../components/Showcase';
+import { CASE_PATH, homeFeature as HF } from '../content/diamalaye';
 
 export function Home({ ctx }: { ctx: PageCtx }) {
   const { locale } = ctx;
@@ -33,6 +35,36 @@ export function Home({ ctx }: { ctx: PageCtx }) {
             </div>
           </div>
           <HeroSignal locale={locale} />
+        </div>
+      </section>
+
+      <section className="section hf" aria-labelledby="featured-case">
+        <div className="wrap hf-grid">
+          <div className="hf-copy" data-reveal>
+            <p className="hf-eyebrow">{tr(HF.eyebrow, locale)}</p>
+            <h2 id="featured-case">{tr(HF.title, locale)}</h2>
+            {HF.body.map((p, i) => (
+              <p key={i} className={i === 0 ? 'hf-lead' : undefined}>
+                {tr(p, locale)}
+              </p>
+            ))}
+            <ul className="hf-tags" aria-label={locale === 'fr' ? 'Volets du projet' : 'Project scope'}>
+              {HF.tags.map((t) => (
+                <li key={t.en}>{tr(t, locale)}</li>
+              ))}
+            </ul>
+            <div className="hf-actions">
+              <a className="btn btn-navy" href={href(locale, CASE_PATH)}>
+                {tr(HF.primary, locale)}
+              </a>
+              <a className="btn btn-outline" href={href(locale, CASE_PATH) + '#consultation'}>
+                {tr(HF.secondary, locale)}
+              </a>
+            </div>
+          </div>
+          <a className="hf-visual" href={href(locale, CASE_PATH)} aria-label={tr(HF.primary, locale) + ': Diamalaye Home Remodeling'} data-reveal>
+            <DiamalayeComposition locale={locale} />
+          </a>
         </div>
       </section>
 

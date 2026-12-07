@@ -93,7 +93,8 @@ ${hasAlt && !r.noindex ? `<link rel="alternate" hreflang="${r.locale}" href="${c
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(r.description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${base}/og/og-${r.locale}.png">
+<meta property="og:image" content="${base}${r.ogImage || `/og/og-${r.locale}.png`}">
+${r.ogImageAlt ? `<meta property="og:image:alt" content="${esc(r.ogImageAlt)}">` : ''}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="${r.locale === 'fr' ? 'fr_FR' : 'en_US'}">
@@ -108,6 +109,7 @@ ${hasAlt && !r.noindex ? `<link rel="alternate" hreflang="${r.locale}" href="${c
 <link rel="stylesheet" href="${cssEntry}">
 <script type="module" src="${jsEntry}"></script>
 ${orgLd}
+${(r.jsonLd || []).map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
 <div id="root">${r.html}</div>

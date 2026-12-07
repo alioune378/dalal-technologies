@@ -1,20 +1,20 @@
 {
-  "ranAt": "2026-10-27T11:35:20.748Z",
+  "ranAt": "2026-12-07T15:04:36.537Z",
   "results": [
     {
       "name": "Crawl: every internal link resolves (EN + FR)",
       "ok": true,
-      "detail": "64 pages, 0 broken"
+      "detail": "68 pages, 0 broken"
     },
     {
       "name": "No console or runtime errors on any crawled page",
       "ok": true,
-      "detail": "64 pages"
+      "detail": "68 pages"
     },
     {
       "name": "Unique titles and descriptions; FR pages declare lang=\"fr\"",
       "ok": true,
-      "detail": "64 unique titles"
+      "detail": "68 unique titles"
     },
     {
       "name": "Unknown URL returns the 404 page",
@@ -44,7 +44,7 @@
     {
       "name": "Work: status and sector filters, shareable URL",
       "ok": true,
-      "detail": "all 8, demonstrations 1, real estate 2"
+      "detail": "all 10, real estate 2"
     },
     {
       "name": "Contact form: validation, data notice, successful submission",
@@ -57,14 +57,24 @@
       "detail": ""
     },
     {
-      "name": "Embassy demo disclosure is visible on its case study",
+      "name": "Hidden projects are not published or mentioned",
       "ok": true,
       "detail": ""
     },
     {
+      "name": "Case study: Diamalaye page, home feature, privacy and SEO (EN + FR)",
+      "ok": true,
+      "detail": "EN + FR"
+    },
+    {
+      "name": "Case study: industry inquiry form validates and submits to the contact form",
+      "ok": true,
+      "detail": "Roofing · Website, Quotes and invoicing app"
+    },
+    {
       "name": "Mobile (375px): no horizontal overflow on any page",
       "ok": true,
-      "detail": "64 pages"
+      "detail": "68 pages"
     },
     {
       "name": "Mobile menu opens, closes with Escape, navigates",
@@ -79,7 +89,7 @@
     {
       "name": "SEO files: sitemap, robots, hreflang, Open Graph image",
       "ok": true,
-      "detail": "64 sitemap URLs"
+      "detail": "68 sitemap URLs"
     }
   ]
 }

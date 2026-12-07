@@ -85,3 +85,19 @@ The privacy notice and terms of use are plain-language drafts, **not legal advic
 - The supplied `01_Primary_Horizontal` files are **cropped on the right**: the last "L", the "S" and "ENGINEERING" are cut off. So the light-background logo was made from the complete `04_Reverse_Dark` file by recolouring the white parts to the logo's navy, with the gold unchanged. The dark-background version is the same artwork with a transparent background.
 - The header uses the lockup without the small tagline line, because the tagline is unreadable at header size. The footer and the Open Graph images use the full lockup.
 - As the logo package README itself says, ask your designer for **vector (SVG) masters**. Then replace the files in `public/brand/`.
+
+## 10. Diamalaye Home Remodeling case study  [src/content/diamalaye.ts]
+
+Added 7 Dec 2026: homepage feature (right below the hero) and `/en/case-studies/diamalaye-remodeling/` + `/fr/…`.
+The portfolio card for Diamalaye links to the case study.
+
+| # | To confirm | Action |
+|---|---|---|
+| 10.1 | Client approval to publish the case study, the website screenshots, the apparel mockups and the van concept | **Confirmed 7 Dec 2026**: Mamadou Ane approved |
+| 10.2 | Testimonial | Hidden until approved. Paste his exact, approved words into `cs.testimonial.quote`; add his Google review link to `googleReviewUrl` once it exists |
+| 10.3 | "Initial customer feedback has been positive…" | **Confirmed 7 Dec 2026** |
+| 10.4 | Statuses: business cards "in production", review card and hard-hat stickers "approved design", door magnets "concept", van "concept · not yet installed" | Update `cs.field.printItems` and `vanBadge` when items are delivered or installed |
+| 10.5 | Apparel labeled "Design mockups" | Replace with photos of the real crew uniforms once they arrive |
+| 10.6 | Quotes app screenshot | Uses demo data. Never replace it with a screenshot showing real customers |
+| 10.8 | Google review card headline | Changed from "Happy with your project?" to "How did we do?" (7 Dec 2026) so every customer is invited, not only happy ones. Use this version for printing |
+| 10.7 | Inquiry form | Posts to the existing Netlify `contact` form with extra fields (phone, business_type, solutions, source). After deploy, send one test from the case study and check it appears under Forms |

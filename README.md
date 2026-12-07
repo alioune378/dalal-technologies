@@ -12,7 +12,7 @@ To put the site online, see [`DEPLOYMENT.md`](DEPLOYMENT.md).
 | Home | Hero, capabilities, why Dalal, featured work, **interactive BI dashboard**, **AI workflow demonstration**, industries, experience, approach, contact CTA |
 | Services | Overview + 6 detail pages (BI & Analytics, Technology Consulting, Enterprise Software, AI & Automation, Digital Government, Digital Experience) |
 | Industries | Overview + 6 sector pages that keep experience, published work, demonstrations and proposed applications separate |
-| Work & Innovation | Filterable portfolio (status + sector, shareable URL) + 8 case studies |
+| Work & Innovation | Filterable portfolio (status + sector, shareable URL) + project pages, and the flagship **Diamalaye Home Remodeling** case study at `/case-studies/diamalaye-remodeling/` (featured on the home page) |
 | About | Company story, founder portrait (Pape Sene) and the experience behind it |
 | Insights | 3 short articles |
 | Contact | Validated form (Netlify Forms), data notice, email/phone links, thank-you page |
@@ -39,6 +39,7 @@ To put the site online, see [`DEPLOYMENT.md`](DEPLOYMENT.md).
 | Services | `src/content/services.ts` |
 | Industries | `src/content/industries.ts` |
 | Portfolio (add, hide or edit projects) | `src/content/projects.ts`: copy a record, give it a unique `slug`, set `visible: true` |
+| Diamalaye case study and home feature | `src/content/diamalaye.ts`; images in `public/case-studies/diamalaye-remodeling/` (see `assets-originals/diamalaye-remodeling/README.md`) |
 | Articles | `src/content/insights.ts` |
 | Menu and button labels | `src/i18n/ui.ts` |
 | Colours, type, layout | `src/styles/main.css` (tokens at the top) |
@@ -59,7 +60,7 @@ node scripts/make-og.mjs # regenerate social-sharing images
 
 ## Quality checks run before delivery
 
-`npm test` on the production build: **16/16 passed** (see `tests/results.json`):
+`npm test` on the production build: **18/18 passed** (7 Dec 2026, including two case-study checks) (see `tests/results.json`):
 
 - All 64 linked pages crawled in both languages: 0 broken links
 - 0 console or runtime errors on every page

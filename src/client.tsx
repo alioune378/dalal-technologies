@@ -42,12 +42,34 @@ if (header) {
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
+// --- Subtle reveal on scroll (content stays visible without JS or with reduced motion) ---
+const reveal = document.querySelectorAll<HTMLElement>('[data-reveal]');
+if (reveal.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('reveal-on');
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      }),
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+  );
+  reveal.forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight) el.classList.add('in');
+    else io.observe(el);
+  });
+}
+
 // --- Islands -------------------------------------------------------------
 const loaders: Record<string, () => Promise<{ default: any }>> = {
   Dashboard: () => import('./islands/Dashboard'),
   Workflow: () => import('./islands/Workflow'),
   ContactForm: () => import('./islands/ContactForm'),
   WorkFilter: () => import('./islands/WorkFilter'),
+  CaseInquiryForm: () => import('./islands/CaseInquiryForm'),
 };
 const islands = document.querySelectorAll<HTMLElement>('[data-island]');
 if (islands.length) {
