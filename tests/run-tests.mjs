@@ -138,7 +138,7 @@ await check('AI workflow: classify → process → human review → outcome', as
 await check('Work: status and sector filters, shareable URL', async () => {
   await page.goto(BASE + '/en/work/');
   const all = await page.locator('.project-card').count();
-  assert(all === 9, 'expected 9 visible projects, got ' + all);
+  assert(all === 10, 'expected 10 visible projects, got ' + all);
   // Published and demonstration projects exist, so the status filter is shown.
   const radios = await page.getByRole('radio').count();
   assert(radios > 0, 'status filters missing');
@@ -184,6 +184,60 @@ await check('Hidden projects are not published or mentioned', async () => {
       assert(!/Consulaire Digital|Sant Yalla|Sankara|O3S|ServiceOps/.test(body), `hidden project named on /${l}/${path}`);
     }
   }
+});
+
+await check('Case study: Diamalaye page, home feature, privacy and SEO (EN + FR)', async () => {
+  for (const l of ['en', 'fr']) {
+    const url = `${BASE}/${l}/case-studies/diamalaye-remodeling/`;
+    const r = await page.goto(url, { waitUntil: 'networkidle' });
+    assert(r.status() === 200, 'case study missing ' + l);
+    assert((await page.locator('h1').count()) === 1, 'h1 count ' + l);
+    assert((await page.locator('.dx-indicators li').count()) === 4, 'indicators ' + l);
+    for (const id of ['brand', 'website', 'visibility', 'applications', 'field', 'consultation']) assert(await page.locator('#' + id).count(), 'section ' + id);
+    const imgs = await page.$$eval('main img', (els) => els.map((e) => ({ src: e.src, alt: e.getAttribute('alt'), deco: !!e.closest('[aria-hidden="true"], .dx-compo-logo, .project-card') })));
+    const srcs = new Set(imgs.map((i) => i.src));
+    (await page.$$eval('main source', (els) => els.map((e) => new URL(e.getAttribute('srcset'), location.href).href))).forEach((x) => srcs.add(x));
+    const broken = [];
+    for (const u of srcs) if ((await page.request.get(u)).status() !== 200) broken.push(u);
+    assert(!broken.length, 'broken images ' + broken.join(', '));
+    const noAlt = imgs.filter((i) => !i.deco && !i.alt);
+    assert(!noAlt.length, 'images without alt ' + noAlt.map((b) => b.src).join(', '));
+    const body = await page.locator('body').textContent();
+    assert(!/Pape Thiam|\bAbou\b|1,850/.test(body), 'real customer data on page');
+    assert(/demonstration data|données de démonstration/i.test(body), 'demo data label missing');
+    assert(/concept/i.test(await page.locator('#field').textContent()), 'concept label missing');
+    assert(await page.locator('a[href="https://diamalayeremodeling.com"]').count(), 'client site link');
+    const ld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent)['@type']));
+    assert(ld.includes('Article') && ld.includes('BreadcrumbList'), 'structured data ' + ld);
+    const og = await page.getAttribute('meta[property="og:image"]', 'content');
+    assert(og.includes('case-diamalaye-' + l), 'og image ' + og);
+    assert((await page.goto(BASE + new URL(og).pathname)).status() === 200, 'og image 404');
+    await page.goto(`${BASE}/${l}/`);
+    const feat = page.locator('.hf a[href$="/case-studies/diamalaye-remodeling/"]');
+    assert((await feat.count()) >= 2, 'home feature links ' + l);
+  }
+  return 'EN + FR';
+});
+
+await check('Case study: industry inquiry form validates and submits to the contact form', async () => {
+  let posted = '';
+  page.on('request', (req) => { if (req.method() === 'POST') posted = req.postData() || ''; });
+  await page.goto(BASE + '/en/case-studies/diamalaye-remodeling/#consultation', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Request my free consultation' }).click();
+  const errs = await page.locator('.ci-form .field-error').count();
+  assert(errs === 5, 'errors ' + errs);
+  await page.fill('#ci-name', 'Test Contractor');
+  await page.fill('#ci-email', 'owner@example.com');
+  await page.selectOption('#ci-business_type', 'Roofing');
+  await page.check('#ci-sol-1');
+  await page.check('#ci-sol-3');
+  await page.check('#ci-consent');
+  await page.getByRole('button', { name: 'Request my free consultation' }).click();
+  await page.locator('.dx-form-card .form-done').waitFor({ timeout: 4000 });
+  const q = new URLSearchParams(posted);
+  assert(q.get('form-name') === 'contact', 'form-name ' + q.get('form-name'));
+  assert(q.get('business_type') === 'Roofing' && /Website/.test(q.get('solutions')), 'fields ' + posted.slice(0, 200));
+  return 'Roofing · ' + q.get('solutions');
 });
 
 // Mobile

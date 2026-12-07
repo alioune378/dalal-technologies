@@ -10,6 +10,8 @@ import { tr, type PageCtx } from './lib/core';
 import { Header, Footer } from './components/Chrome';
 import { Home } from './pages/Home';
 import { IndustriesIndex, IndustryDetail, ServiceDetail, ServicesIndex } from './pages/Capabilities';
+import { DiamalayeCaseStudy } from './pages/CaseStudy';
+import { CASE_PATH, cs as diamalaye, shots as dxShots } from './content/diamalaye';
 import { About, Contact, InsightDetail, InsightsIndex, Legal, legalTitle, NotFound, ProjectDetail, Thanks, WorkIndex } from './pages/Other';
 
 export type Route = {
@@ -19,6 +21,11 @@ export type Route = {
   description: string;
   noindex?: boolean;
   type?: 'website' | 'article';
+  /** Social sharing image (site path). Defaults to the language OG image. */
+  ogImage?: string;
+  ogImageAlt?: string;
+  /** Extra JSON-LD objects for this page. */
+  jsonLd?: object[];
   render: () => ReactElement;
 };
 
@@ -68,7 +75,58 @@ export function buildRoutes(): Route[] {
     add('industries', tr(meta.industries, locale), tr(meta.industriesD, locale), (c) => <IndustriesIndex ctx={c} />);
     for (const i of industries) add(`industries/${i.slug}`, tr(i.title, locale), tr(i.short, locale), (c) => <IndustryDetail ctx={c} slug={i.slug} />);
     add('work', tr(meta.work, locale), tr(meta.workD, locale), (c) => <WorkIndex ctx={c} />);
-    for (const p of visibleProjects) add(`work/${p.slug}`, `${p.name}: ${tr(p.sector, locale)}`, tr(p.summary, locale), (c) => <ProjectDetail ctx={c} slug={p.slug} />);
+    for (const p of visibleProjects.filter((x) => !x.caseStudy)) add(`work/${p.slug}`, `${p.name}: ${tr(p.sector, locale)}`, tr(p.summary, locale), (c) => <ProjectDetail ctx={c} slug={p.slug} />);
+    {
+      const base = (site.url || '').replace(/\/$/, '');
+      const url = `${base}/${locale}/${CASE_PATH}/`;
+      const title = tr(diamalaye.metaTitle, locale);
+      const desc = tr(diamalaye.metaDescription, locale);
+      add(CASE_PATH, title, desc, (c) => <DiamalayeCaseStudy ctx={c} />, {
+        type: 'article',
+        ogImage: `/og/case-diamalaye-${locale}.png`,
+        ogImageAlt: tr(diamalaye.title, locale),
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: tr(diamalaye.title, locale),
+            description: desc,
+            inLanguage: locale,
+            url,
+            mainEntityOfPage: url,
+            datePublished: '2026-12-07',
+            dateModified: '2026-12-07',
+            image: [`${base}/og/case-diamalaye-${locale}.png`, `${base}${dxShots.siteHome.src}`],
+            author: { '@type': 'Organization', name: site.name, url: `${base}/` },
+            publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: `${base}/brand/logo-primary.png` } },
+            about: {
+              '@type': 'HomeAndConstructionBusiness',
+              name: 'Diamalaye Home Remodeling',
+              url: 'https://diamalayeremodeling.com',
+              address: { '@type': 'PostalAddress', addressLocality: 'Columbus', addressRegion: 'OH', addressCountry: 'US' },
+              areaServed: 'Columbus, Ohio',
+            },
+            keywords: [
+              'digital transformation for construction companies',
+              'website design for contractors',
+              'contractor branding services',
+              'remodeling company website design',
+              'custom invoicing software for contractors',
+              'business management applications for small businesses',
+            ].join(', '),
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: tr(ui.common.home, locale), item: `${base}/${locale}/` },
+              { '@type': 'ListItem', position: 2, name: tr(ui.nav.work, locale), item: `${base}/${locale}/work/` },
+              { '@type': 'ListItem', position: 3, name: 'Diamalaye Home Remodeling', item: url },
+            ],
+          },
+        ],
+      });
+    }
     add('about', tr(about.metaTitle, locale), tr(about.metaDescription, locale), (c) => <About ctx={c} />);
     add('insights', tr(meta.insights, locale), tr(meta.insightsD, locale), (c) => <InsightsIndex ctx={c} />);
     for (const a of insights) add(`insights/${a.slug}`, tr(a.title, locale), tr(a.dek, locale), (c) => <InsightDetail ctx={c} slug={a.slug} />, { type: 'article' });

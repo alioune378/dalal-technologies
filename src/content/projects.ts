@@ -26,6 +26,8 @@ export type Project = {
   tech?: L;
   disclosure?: L;
   preview?: string; // image under /work/ ; otherwise a typographic preview is drawn
+  /** If set, cards link to this dedicated case-study path instead of /work/<slug>/. */
+  caseStudy?: string;
   /** Internal verification note. Never rendered. */
   verify?: string;
 };
@@ -47,6 +49,29 @@ export const categoryLabel: Record<ProjectCategory, L> = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'diamalaye-remodeling',
+    visible: true,
+    featured: true,
+    name: 'Diamalaye Home Remodeling',
+    sector: l('Residential and commercial remodeling, Columbus, Ohio', 'Rénovation résidentielle et commerciale, Columbus (Ohio)'),
+    industries: [],
+    category: 'published',
+    status: l('Published', 'En ligne'),
+    ownership: 'commissioned',
+    ownershipNote: l('Brand, website, local visibility, apparel and business applications designed and built for a client.', 'Marque, site, visibilité locale, tenues et applications de gestion conçus et réalisés pour un client.'),
+    url: 'https://diamalayeremodeling.com',
+    caseStudy: 'case-studies/diamalaye-remodeling',
+    summary: l(
+      'A complete business transformation for an established Ohio remodeling contractor, delivered within one week: brand identity, website, local visibility, crew branding and two custom business applications.',
+      'Une transformation complète pour une entreprise de rénovation établie dans l’Ohio, livrée en une semaine : identité de marque, site web, visibilité locale, marque sur le terrain et deux applications de gestion sur mesure.',
+    ),
+    challenge: l('', ''),
+    solution: l('', ''),
+    features: [],
+    preview: '/work/diamalaye-remodeling.jpg',
+    verify: 'Flagship case study, Dec 2026. Site live at diamalayeremodeling.com. Testimonial pending client approval.',
+  },
   {
     slug: 'senegal-consulaire-digital',
     visible: false, // hidden until confirmed / live

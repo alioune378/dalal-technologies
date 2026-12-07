@@ -1,0 +1,7 @@
+# Case studies live under /case-studies/; send the bare folder and the old portfolio path there.
+/en/case-studies   /en/work/   302
+/fr/case-studies   /fr/work/   302
+/en/case-studies/  /en/work/   302
+/fr/case-studies/  /fr/work/   302
+/en/work/diamalaye-remodeling/  /en/case-studies/diamalaye-remodeling/  301
+/fr/work/diamalaye-remodeling/  /fr/case-studies/diamalaye-remodeling/  301
