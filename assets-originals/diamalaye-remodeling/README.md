@@ -6,7 +6,7 @@ Originals as supplied (Dec 2026), kept out of the deployed site. The web-optimiz
 | Folder | Original | Web file(s) | Processing |
 |---|---|---|---|
 | website | IMG_1941.jpeg, IMG_1942.jpeg | `website/diamalaye-website-mobile-home`, `…-services` | Resized |
-| google-review | IMG_1943.jpeg | `google-review/diamalaye-google-review-qr-card` | Resized |
+| google-review | IMG_1943.jpeg | `google-review/diamalaye-google-review-qr-card` | Headline changed from "Happy with your project?" to "How did we do?" (7 Dec 2026), resized |
 | digital-cards | IMG_1946.png | `digital-cards/diamalaye-electronic-business-card` | Phone status bar (WhatsApp, time, battery) and browser bar cropped |
 | apps | IMG_1945.jpeg | `apps/diamalaye-business-books-app` | Resized (all values $0.00, no private data) |
 | apps | IMG_1944.jpeg (**not stored here**) | `apps/diamalaye-quotes-invoices-app-demo` | Real customer names, project and amount replaced with demo data (Sample Client / Demo Customer / $4,250.00), quote numbers made unique, "Demonstration data" label added |
